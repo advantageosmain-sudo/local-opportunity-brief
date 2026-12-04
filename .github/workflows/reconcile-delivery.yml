@@ -17,7 +17,7 @@ jobs:
   reconcile:
     # Default off until the owner/provider launch gates are verified. A manual
     # dispatch does not bypass this gate or enable the provider.
-    if: vars.LIVE_DELIVERY == '1'
+    if: vars.LIVE_DELIVERY == '1' || vars.RECEIPT_RECONCILIATION_ENABLED == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -28,6 +28,7 @@ jobs:
       - name: Reconcile accepted and recent delivered messages
         env:
           LIVE_DELIVERY: ${{ vars.LIVE_DELIVERY }}
+          RECEIPT_RECONCILIATION_ENABLED: ${{ vars.RECEIPT_RECONCILIATION_ENABLED }}
           REPORT_SYNC_URL: ${{ vars.REPORT_SYNC_URL }}
           REPORT_SYNC_SECRET: ${{ secrets.REPORT_SYNC_SECRET }}
         run: node automation/reconcile-delivery.mjs

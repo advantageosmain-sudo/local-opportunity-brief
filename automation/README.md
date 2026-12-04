@@ -68,7 +68,10 @@ not carry a provider key and cannot upload an approval or provider receipt.
 review-only. Manual `process_delivery` also only requests the hosted checks.
 
 The hosted service owns persistent claims, approval, suppression and provider
-receipt reconciliation. HTTP acceptance from an email API means `ACCEPTED`, not
+receipt reconciliation. The hourly receipt workflow is independently gated by
+`RECEIPT_RECONCILIATION_ENABLED=1` or the existing `LIVE_DELIVERY=1`; the new
+switch defaults off and enables only the readback caller, not outbound sends.
+HTTP acceptance from an email API means `ACCEPTED`, not
 `DELIVERED`. Unknown outcomes must stay locked until provider reconciliation.
 Blocked generation diagnostics sync to `/api/internal/diagnostics`; GitHub failure
 alerts are deduplicated using a stable customer/date marker across all issue

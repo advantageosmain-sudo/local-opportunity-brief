@@ -44,8 +44,11 @@ Required in **GitHub Actions** when using the checked-in workflows:
 - Secret REPORT_SYNC_SECRET: matches the Site backend.
 - Variable REPORT_SYNC_URL: the backend's HTTPS URL ending in
   /api/internal/reports.
-- Variable LIVE_DELIVERY: 1 only when the hourly receipt workflow should run;
-  otherwise leave 0. This GitHub setting does not enable the Site sender.
+- Variable LIVE_DELIVERY: controls the customer-delivery path; keep 0 while
+  rehearsing or operating review-only.
+- Variable RECEIPT_RECONCILIATION_ENABLED: set to 1 only when the hourly
+  read-only receipt workflow should run independently of customer delivery;
+  otherwise leave 0. This switch does not enable the Site sender or customer sends.
 - Variable WEEKLY_DELIVERY_ENABLED: leave false/unset for review-only runs.
   Set true only for separately authorized scheduled customer delivery.
 
